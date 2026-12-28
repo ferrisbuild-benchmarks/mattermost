@@ -1,0 +1,13 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "driver",
+    srcs = [
+        "conn.go",
+        "driver.go",
+        "objects.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/driver",
+    visibility = ["//visibility:public"],
+    deps = ["//server/public/plugin"],
+)

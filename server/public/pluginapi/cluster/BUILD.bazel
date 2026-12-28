@@ -1,0 +1,42 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "cluster",
+    srcs = [
+        "doc.go",
+        "job.go",
+        "job_once.go",
+        "job_once_scheduler.go",
+        "mutex.go",
+        "wait.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/cluster",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "cluster_test",
+    srcs = [
+        "job_example_test.go",
+        "job_once_example_test.go",
+        "job_once_mem_test.go",
+        "job_once_test.go",
+        "job_test.go",
+        "mock_plugin_api_test.go",
+        "mutex_example_test.go",
+        "mutex_test.go",
+        "wait_test.go",
+    ],
+    embed = [":cluster"],
+    deps = [
+        "//server/public/model",
+        "//server/public/plugin",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

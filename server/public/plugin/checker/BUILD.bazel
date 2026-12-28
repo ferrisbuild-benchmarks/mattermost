@@ -1,0 +1,30 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library", "go_test")
+
+go_library(
+    name = "checker_lib",
+    srcs = [
+        "check_api.go",
+        "main.go",
+        "render.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/checker",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/public/plugin/checker/internal/asthelpers",
+        "//server/public/plugin/checker/internal/version",
+    ],
+)
+
+go_binary(
+    name = "checker",
+    embed = [":checker_lib"],
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "checker_test",
+    srcs = ["check_api_test.go"],
+    embed = [":checker_lib"],
+    tags = ["manual"],
+    deps = ["@com_github_stretchr_testify//assert"],
+)

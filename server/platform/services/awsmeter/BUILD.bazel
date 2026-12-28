@@ -1,0 +1,33 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "awsmeter",
+    srcs = ["awsmeter.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/awsmeter",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_aws_aws_sdk_go_v2//aws",
+        "@com_github_aws_aws_sdk_go_v2_config//:config",
+        "@com_github_aws_aws_sdk_go_v2_credentials//ec2rolecreds",
+        "@com_github_aws_aws_sdk_go_v2_feature_ec2_imds//:imds",
+        "@com_github_aws_aws_sdk_go_v2_service_marketplacemetering//:marketplacemetering",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "awsmeter_test",
+    srcs = ["awsmeter_test.go"],
+    embed = [":awsmeter"],
+    deps = [
+        "//server/channels/store/storetest/mocks",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "@com_github_aws_aws_sdk_go_v2_service_marketplacemetering//:marketplacemetering",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

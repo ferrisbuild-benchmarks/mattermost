@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "imports",
+    srcs = [
+        "import_report.go",
+        "import_types.go",
+        "import_validators.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/imports",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)
+
+go_test(
+    name = "imports_test",
+    srcs = ["import_validators_test.go"],
+    embed = [":imports"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/utils/fileutils",
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

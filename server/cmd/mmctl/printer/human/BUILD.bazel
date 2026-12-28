@@ -1,0 +1,30 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "human",
+    srcs = [
+        "entry.go",
+        "logrus_writer.go",
+        "parser.go",
+        "process.go",
+        "simple_writer.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/cmd/mmctl/printer/human",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/cmd/mmctl/printer",
+        "//server/public/shared/mlog",
+        "@com_github_sirupsen_logrus//:logrus",
+    ],
+)
+
+go_test(
+    name = "human_test",
+    srcs = ["entry_test.go"],
+    embed = [":human"],
+    deps = [
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

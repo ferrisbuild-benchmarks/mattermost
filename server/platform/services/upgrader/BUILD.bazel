@@ -1,0 +1,54 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "upgrader",
+    srcs = [
+        "errors.go",
+        "upgrader.go",
+        "upgrader_linux.go",
+    ],
+    embedsrcs = select({
+        "@rules_go//go/platform:android": [
+            "pubkey.gpg",
+        ],
+        "@rules_go//go/platform:linux": [
+            "pubkey.gpg",
+        ],
+        "//conditions:default": [],
+    }),
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/upgrader",
+    visibility = ["//visibility:public"],
+    deps = select({
+        "@rules_go//go/platform:android": [
+            "//server/public/model",
+            "//server/public/shared/mlog",
+            "@com_github_pkg_errors//:errors",
+            "@org_golang_x_crypto//openpgp",
+        ],
+        "@rules_go//go/platform:linux": [
+            "//server/public/model",
+            "//server/public/shared/mlog",
+            "@com_github_pkg_errors//:errors",
+            "@org_golang_x_crypto//openpgp",
+        ],
+        "//conditions:default": [],
+    }),
+)
+
+go_test(
+    name = "upgrader_test",
+    srcs = ["upgrader_linux_test.go"],
+    embed = [":upgrader"],
+    tags = ["manual"],
+    deps = select({
+        "@rules_go//go/platform:android": [
+            "//server/public/model",
+            "@com_github_stretchr_testify//require",
+        ],
+        "@rules_go//go/platform:linux": [
+            "//server/public/model",
+            "@com_github_stretchr_testify//require",
+        ],
+        "//conditions:default": [],
+    }),
+)

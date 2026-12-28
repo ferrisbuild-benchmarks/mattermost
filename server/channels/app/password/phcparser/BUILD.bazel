@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "phcparser",
+    srcs = ["parser.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/password/phcparser",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "phcparser_test",
+    srcs = ["parser_test.go"],
+    embed = [":phcparser"],
+    deps = ["@com_github_stretchr_testify//require"],
+)

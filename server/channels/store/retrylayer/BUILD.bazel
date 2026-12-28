@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "retrylayer",
+    srcs = ["retrylayer.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/store/retrylayer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/request",
+        "@com_github_lib_pq//:pq",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "retrylayer_test",
+    srcs = ["retrylayer_test.go"],
+    embed = [":retrylayer"],
+    deps = [
+        "//server/channels/store/storetest/mocks",
+        "//server/public/model",
+        "@com_github_lib_pq//:pq",
+        "@com_github_lib_pq//pqerror",
+        "@com_github_pkg_errors//:errors",
+    ],
+)

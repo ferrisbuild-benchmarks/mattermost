@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "panel",
+    srcs = [
+        "handler.go",
+        "panel.go",
+        "store.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/panel",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/pluginapi",
+        "//server/public/pluginapi/experimental/bot/logger",
+        "//server/public/pluginapi/experimental/bot/poster",
+        "//server/public/pluginapi/experimental/common",
+        "//server/public/pluginapi/experimental/panel/settings",
+        "@com_github_gorilla_mux//:mux",
+        "@com_github_pkg_errors//:errors",
+    ],
+)

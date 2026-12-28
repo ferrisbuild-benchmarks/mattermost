@@ -1,0 +1,13 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "bot",
+    srcs = ["bot.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/bot",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/pluginapi",
+        "@com_github_pkg_errors//:errors",
+    ],
+)

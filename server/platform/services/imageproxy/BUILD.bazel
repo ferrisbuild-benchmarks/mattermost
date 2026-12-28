@@ -1,0 +1,36 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "imageproxy",
+    srcs = [
+        "error.go",
+        "imageproxy.go",
+        "local.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/imageproxy",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/configservice",
+        "//server/public/shared/httpservice",
+        "//server/public/shared/mlog",
+        "@org_golang_x_text//encoding/unicode",
+        "@org_golang_x_text//transform",
+    ],
+)
+
+go_test(
+    name = "imageproxy_test",
+    srcs = [
+        "imageproxy_test.go",
+        "local_test.go",
+    ],
+    embed = [":imageproxy"],
+    deps = [
+        "//server/channels/utils/testutils",
+        "//server/public/model",
+        "//server/public/shared/httpservice",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "test_search_teams_plugin_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests/test_search_teams_plugin",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/channels/app/plugin_api_tests",
+        "//server/public/model",
+        "//server/public/plugin",
+    ],
+)
+
+go_binary(
+    name = "test_search_teams_plugin",
+    embed = [":test_search_teams_plugin_lib"],
+    visibility = ["//visibility:public"],
+)

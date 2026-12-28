@@ -1,0 +1,39 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "cache",
+    srcs = [
+        "cache.go",
+        "lru.go",
+        "lru_striped.go",
+        "provider.go",
+        "redis.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/cache",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/einterfaces",
+        "//server/public/model",
+        "@com_github_cespare_xxhash_v2//:xxhash",
+        "@com_github_redis_rueidis//:rueidis",
+        "@com_github_tinylib_msgp//msgp",
+        "@com_github_vmihailenco_msgpack_v5//:msgpack",
+    ],
+)
+
+go_test(
+    name = "cache_test",
+    srcs = [
+        "lru_striped_bench_test.go",
+        "lru_striped_test.go",
+        "lru_test.go",
+        "provider_test.go",
+    ],
+    embed = [":cache"],
+    deps = [
+        "//server/public/model",
+        "@com_github_cespare_xxhash_v2//:xxhash",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

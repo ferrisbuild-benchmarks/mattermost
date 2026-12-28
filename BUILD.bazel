@@ -1,0 +1,19 @@
+load("@bazel_gazelle//:def.bzl", "gazelle")
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+
+# gazelle:exclude webapp
+# gazelle:exclude e2e-tests
+# gazelle:exclude tools
+# gazelle:exclude api
+# gazelle:exclude docs
+# gazelle:exclude i18n
+
+gazelle(name = "gazelle")
+
+copy_to_directory(
+    name = "i18n",
+    srcs = ["//server:i18n_files"],
+    out = "i18n",
+    root_paths = ["server/i18n"],
+    visibility = ["//visibility:public"],
+)

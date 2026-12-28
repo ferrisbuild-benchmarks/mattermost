@@ -1,0 +1,9 @@
+version: 1
+platform: linux/arm64
+jobs:
+  server-build:
+    name: server build
+    timeout_secs: 3600
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //server/cmd/mattermost //server/cmd/mmctl

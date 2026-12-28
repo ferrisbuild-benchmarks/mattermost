@@ -1,0 +1,41 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "searchlayer",
+    srcs = [
+        "channel_layer.go",
+        "file_info_layer.go",
+        "layer.go",
+        "post_layer.go",
+        "team_layer.go",
+        "user_layer.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/store/searchlayer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/platform/services/searchengine",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "//server/public/utils",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "searchlayer_test",
+    srcs = ["layer_test.go"],
+    tags = ["manual"],
+    deps = [
+        ":searchlayer",
+        "//server/channels/store/sqlstore",
+        "//server/channels/store/storetest",
+        "//server/channels/testlib",
+        "//server/platform/services/searchengine",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//require",
+    ],
+)

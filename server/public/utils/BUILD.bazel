@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "utils",
+    srcs = [
+        "array.go",
+        "file.go",
+        "fileutils.go",
+        "json.go",
+        "page.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/utils",
+    visibility = ["//visibility:public"],
+    deps = ["@com_github_pkg_errors//:errors"],
+)
+
+go_test(
+    name = "utils_test",
+    srcs = [
+        "array_test.go",
+        "file_test.go",
+        "fileutils_test.go",
+        "json_test.go",
+        "page_test.go",
+    ],
+    embed = [":utils"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

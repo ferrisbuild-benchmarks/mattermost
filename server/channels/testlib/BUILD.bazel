@@ -1,0 +1,48 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "testlib",
+    srcs = [
+        "assertions.go",
+        "cluster.go",
+        "doc.go",
+        "hashers_dev.go",
+        "helper.go",
+        "random.go",
+        "resources.go",
+        "store.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/testlib",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server",
+        "//server/channels/app/password/hashers",
+        "//server/channels/store",
+        "//server/channels/store/searchlayer",
+        "//server/channels/store/sqlstore",
+        "//server/channels/store/storetest",
+        "//server/channels/store/storetest/mocks",
+        "//server/channels/utils",
+        "//server/channels/utils/fileutils",
+        "//server/einterfaces",
+        "//server/platform/services/searchengine",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "//server/public/utils",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)
+
+go_test(
+    name = "testlib_test",
+    srcs = ["resources_test.go"],
+    data = glob(["testdata/**"]),
+    embed = [":testlib"],
+    tags = ["manual"],
+    deps = ["@com_github_stretchr_testify//assert"],
+)

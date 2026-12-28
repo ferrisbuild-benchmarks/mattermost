@@ -1,0 +1,34 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "store",
+    srcs = [
+        "constants.go",
+        "context.go",
+        "diagnostics.go",
+        "doc.go",
+        "errors.go",
+        "store.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/store",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "store_test",
+    srcs = [
+        "context_test.go",
+        "errors_test.go",
+    ],
+    embed = [":store"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

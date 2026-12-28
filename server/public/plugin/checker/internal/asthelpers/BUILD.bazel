@@ -1,0 +1,12 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "asthelpers",
+    srcs = ["helpers.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/checker/internal/asthelpers",
+    visibility = ["//server/public/plugin/checker:__subpackages__"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@org_golang_x_tools//go/packages",
+    ],
+)

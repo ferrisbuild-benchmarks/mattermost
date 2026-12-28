@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "elasticsearch",
+    srcs = ["init.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app",
+        "//server/channels/app/platform",
+        "//server/einterfaces/jobs",
+        "//server/enterprise/elasticsearch/elasticsearch",
+        "//server/enterprise/elasticsearch/opensearch",
+        "//server/platform/services/searchengine",
+        "//server/public/model",
+    ],
+)

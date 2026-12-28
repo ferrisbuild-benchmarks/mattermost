@@ -1,0 +1,21 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "timezones",
+    srcs = [
+        "default.go",
+        "timezones.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/timezones",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "timezones_test",
+    srcs = ["timezones_test.go"],
+    embed = [":timezones"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

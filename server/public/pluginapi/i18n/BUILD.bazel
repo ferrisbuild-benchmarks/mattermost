@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "i18n",
+    srcs = [
+        "doc.go",
+        "i18n.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/i18n",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "@com_github_nicksnyder_go_i18n_v2//i18n",
+        "@com_github_pkg_errors//:errors",
+        "@org_golang_x_text//language",
+    ],
+)
+
+go_test(
+    name = "i18n_test",
+    srcs = ["i18n_test.go"],
+    deps = [
+        ":i18n",
+        "//server/public/model",
+        "//server/public/plugin",
+        "//server/public/plugin/plugintest",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@org_golang_x_text//language",
+    ],
+)

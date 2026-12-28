@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "testutils",
+    srcs = [
+        "static_config_service.go",
+        "testutils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/utils/testutils",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/utils",
+        "//server/channels/utils/fileutils",
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

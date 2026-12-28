@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "request",
+    srcs = ["context.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/request",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/mlog",
+    ],
+)
+
+go_test(
+    name = "request_test",
+    srcs = ["context_test.go"],
+    embed = [":request"],
+    deps = [
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

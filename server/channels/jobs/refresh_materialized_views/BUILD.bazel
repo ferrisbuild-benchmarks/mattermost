@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "refresh_materialized_views",
+    srcs = [
+        "scheduler.go",
+        "worker.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/refresh_materialized_views",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)

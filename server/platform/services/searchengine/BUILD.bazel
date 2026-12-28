@@ -1,0 +1,31 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "searchengine",
+    srcs = [
+        "interface.go",
+        "searchengine.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/searchengine",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/utils",
+        "//server/public/model",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "searchengine_test",
+    srcs = [
+        "searchengine_test.go",
+        "utils_test.go",
+    ],
+    embed = [":searchengine"],
+    deps = [
+        "//server/platform/services/searchengine/mocks",
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

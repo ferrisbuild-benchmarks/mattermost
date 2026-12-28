@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "mattermost_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/cmd/mattermost",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/channels/app/oauthproviders/gitlab",
+        "//server/channels/app/slashcommands",
+        "//server/cmd/mattermost/commands",
+        "//server/enterprise",
+    ],
+)
+
+go_binary(
+    name = "mattermost",
+    embed = [":mattermost_lib"],
+    visibility = ["//visibility:public"],
+)

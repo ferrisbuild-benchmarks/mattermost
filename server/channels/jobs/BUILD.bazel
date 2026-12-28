@@ -1,0 +1,62 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "jobs",
+    srcs = [
+        "base_schedulers.go",
+        "base_workers.go",
+        "batch_migration_worker.go",
+        "batch_report_worker.go",
+        "batch_worker.go",
+        "jobs.go",
+        "jobs_watcher.go",
+        "schedulers.go",
+        "server.go",
+        "workers.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/einterfaces",
+        "//server/public/model",
+        "//server/public/shared/configservice",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "jobs_test",
+    srcs = [
+        "base_workers_test.go",
+        "batch_migration_worker_test.go",
+        "batch_report_worker_test.go",
+        "batch_worker_test.go",
+        "export_delete_test.go",
+        "helper_test.go",
+        "jobs_test.go",
+        "main_test.go",
+        "schedulers_test.go",
+        "server_test.go",
+    ],
+    embed = [":jobs"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/app",
+        "//server/channels/store",
+        "//server/channels/store/storetest",
+        "//server/channels/testlib",
+        "//server/channels/utils/testutils",
+        "//server/config",
+        "//server/einterfaces/mocks",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

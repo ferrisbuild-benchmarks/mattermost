@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "test_db_driver",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests/test_db_driver",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/plugin_api_tests",
+        "//server/channels/store/sqlstore",
+        "//server/channels/store/storetest",
+        "//server/public/model",
+        "//server/public/plugin",
+        "//server/public/shared/driver",
+        "//server/public/shared/request",
+    ],
+)

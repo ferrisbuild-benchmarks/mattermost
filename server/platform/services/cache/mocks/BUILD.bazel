@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mocks",
+    srcs = [
+        "Cache.go",
+        "ExternalCache.go",
+        "Provider.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/cache/mocks",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/einterfaces",
+        "//server/platform/services/cache",
+        "//server/public/model",
+        "@com_github_stretchr_testify//mock",
+    ],
+)

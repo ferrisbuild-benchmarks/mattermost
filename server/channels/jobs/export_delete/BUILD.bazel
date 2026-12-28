@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "export_delete",
+    srcs = [
+        "scheduler.go",
+        "worker.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/export_delete",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/public/model",
+        "//server/public/shared/configservice",
+        "//server/public/shared/mlog",
+        "@com_github_wiggin77_merror//:merror",
+    ],
+)

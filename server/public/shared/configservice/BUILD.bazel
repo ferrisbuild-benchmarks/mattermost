@@ -1,0 +1,9 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "configservice",
+    srcs = ["configservice.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/configservice",
+    visibility = ["//visibility:public"],
+    deps = ["//server/public/model"],
+)

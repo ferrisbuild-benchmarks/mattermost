@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "export_users_to_csv",
+    srcs = ["export_users_to_csv.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/export_users_to_csv",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/public/model",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "export_users_to_csv_test",
+    srcs = ["export_users_to_csv_test.go"],
+    embed = [":export_users_to_csv"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "oauther",
+    srcs = [
+        "oauth2.go",
+        "oauth2_complete.go",
+        "oauth2_connect.go",
+        "options.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/oauther",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/pluginapi",
+        "//server/public/pluginapi/experimental/bot/logger",
+        "//server/public/pluginapi/experimental/common",
+        "@org_golang_x_oauth2//:oauth2",
+    ],
+)

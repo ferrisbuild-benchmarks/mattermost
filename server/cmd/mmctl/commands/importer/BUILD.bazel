@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "importer",
+    srcs = [
+        "utils.go",
+        "validate.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/cmd/mmctl/commands/importer",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/imports",
+        "//server/channels/utils",
+        "//server/cmd/mmctl/printer",
+        "//server/public/model",
+        "@org_golang_x_image//webp",
+    ],
+)

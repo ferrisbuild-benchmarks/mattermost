@@ -1,0 +1,53 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "common",
+    srcs = [
+        "common.go",
+        "indexing_job.go",
+        "logger.go",
+        "templates.go",
+        "test_helpers.go",
+        "test_suite.go",
+        "version.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/enterprise/elasticsearch/common",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/api4",
+        "//server/channels/app/password/hashers",
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/channels/store/searchtest",
+        "//server/platform/services/searchengine",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_elastic_go_elasticsearch_v8//typedapi/indices/putindextemplate",
+        "@com_github_elastic_go_elasticsearch_v8//typedapi/types",
+        "@com_github_mattermost_logr_v2//:logr",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+    ],
+)
+
+go_test(
+    name = "common_test",
+    srcs = [
+        "common_test.go",
+        "indexing_job_test.go",
+        "version_test.go",
+    ],
+    embed = [":common"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store/storetest/mocks",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,32 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mlog",
+    srcs = [
+        "default.go",
+        "global.go",
+        "levels.go",
+        "metrics.go",
+        "mlog.go",
+        "options.go",
+        "tlog.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/mlog",
+    visibility = ["//visibility:public"],
+    deps = [
+        "@com_github_mattermost_logr_v2//:logr",
+        "@com_github_mattermost_logr_v2//config",
+        "@com_github_mattermost_logr_v2//formatters",
+        "@com_github_mattermost_logr_v2//targets",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "mlog_test",
+    srcs = ["global_test.go"],
+    deps = [
+        ":mlog",
+        "@com_github_stretchr_testify//require",
+    ],
+)

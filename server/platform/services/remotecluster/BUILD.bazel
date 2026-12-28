@@ -1,0 +1,56 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "remotecluster",
+    srcs = [
+        "error.go",
+        "invitation.go",
+        "ping.go",
+        "recv.go",
+        "response.go",
+        "send.go",
+        "sendfile.go",
+        "sendmsg.go",
+        "sendprofileImage.go",
+        "service.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/remotecluster",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/channels/utils",
+        "//server/einterfaces",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_wiggin77_merror//:merror",
+    ],
+)
+
+go_test(
+    name = "remotecluster_test",
+    srcs = [
+        "mocks_test.go",
+        "ping_test.go",
+        "recv_test.go",
+        "send_test.go",
+        "sendprofileImage_test.go",
+        "service_test.go",
+    ],
+    embed = [":remotecluster"],
+    deps = [
+        "//server/channels/store",
+        "//server/channels/store/storetest/mocks",
+        "//server/einterfaces",
+        "//server/einterfaces/mocks",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+        "@com_github_wiggin77_merror//:merror",
+    ],
+)

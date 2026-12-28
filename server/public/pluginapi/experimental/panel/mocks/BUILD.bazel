@@ -1,0 +1,16 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mocks",
+    srcs = [
+        "mock_panel.go",
+        "mock_panelStore.go",
+        "mock_setting.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/panel/mocks",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "@com_github_golang_mock//gomock",
+    ],
+)

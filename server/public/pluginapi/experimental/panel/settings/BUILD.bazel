@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "settings",
+    srcs = [
+        "base_setting.go",
+        "bool_setting.go",
+        "empty_setting.go",
+        "option_setting.go",
+        "read_only_setting.go",
+        "setting.go",
+        "store.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/panel/settings",
+    visibility = ["//visibility:public"],
+    deps = ["//server/public/model"],
+)

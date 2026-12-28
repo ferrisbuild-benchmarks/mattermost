@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mfa",
+    srcs = ["mfa.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/shared/mfa",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "@com_github_dgryski_dgoogauth//:dgoogauth",
+        "@com_github_mattermost_rsc//qr",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "mfa_test",
+    srcs = ["mfa_test.go"],
+    embed = [":mfa"],
+    deps = [
+        "//server/channels/store/storetest/mocks",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "@com_github_dgryski_dgoogauth//:dgoogauth",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

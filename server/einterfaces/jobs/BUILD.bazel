@@ -1,0 +1,21 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "jobs",
+    srcs = [
+        "access_control.go",
+        "cloud_interface.go",
+        "data_retention.go",
+        "elasticsearch.go",
+        "indexer_interface.go",
+        "ldap_sync.go",
+        "message_export.go",
+        "scheduler.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/einterfaces/jobs",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/request",
+    ],
+)

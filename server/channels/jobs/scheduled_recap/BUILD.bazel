@@ -1,0 +1,38 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "scheduled_recap",
+    srcs = [
+        "scheduler.go",
+        "worker.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/scheduled_recap",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "scheduled_recap_test",
+    srcs = [
+        "scheduler_test.go",
+        "worker_test.go",
+    ],
+    embed = [":scheduled_recap"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store/storetest",
+        "//server/channels/store/storetest/mocks",
+        "//server/channels/utils/testutils",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,59 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "filestore",
+    srcs = [
+        "azurestore.go",
+        "azurestore_rangereader.go",
+        "errors.go",
+        "filesstore.go",
+        "localstore.go",
+        "s3_overrides.go",
+        "s3store.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/shared/filestore",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/httpservice",
+        "//server/public/shared/mlog",
+        "@com_github_azure_azure_sdk_for_go_sdk_azcore//:azcore",
+        "@com_github_azure_azure_sdk_for_go_sdk_azidentity//:azidentity",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//:azblob",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//blob",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//bloberror",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//blockblob",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//container",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//sas",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//service",
+        "@com_github_google_uuid//:uuid",
+        "@com_github_minio_minio_go_v7//:minio-go",
+        "@com_github_minio_minio_go_v7//pkg/credentials",
+        "@com_github_minio_minio_go_v7//pkg/encrypt",
+        "@com_github_minio_minio_go_v7//pkg/s3utils",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "filestore_test",
+    srcs = [
+        "azurestore_rangereader_test.go",
+        "azurestore_test.go",
+        "filesstore_test.go",
+        "s3store_copyobject_test.go",
+        "s3store_test.go",
+    ],
+    embed = [":filestore"],
+    tags = ["manual"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_azure_azure_sdk_for_go_sdk_storage_azblob//blob",
+        "@com_github_minio_minio_go_v7//:minio-go",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+        "@com_github_stretchr_testify//suite",
+        "@com_github_xtgo_uuid//:uuid",
+    ],
+)

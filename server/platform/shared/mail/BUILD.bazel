@@ -1,0 +1,29 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "mail",
+    srcs = [
+        "inbucket.go",
+        "mail.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/shared/mail",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_jaytaylor_html2text//:html2text",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_wneessen_go_mail//:go-mail",
+    ],
+)
+
+go_test(
+    name = "mail_test",
+    srcs = ["mail_test.go"],
+    embed = [":mail"],
+    tags = ["manual"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,58 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "email",
+    srcs = [
+        "email.go",
+        "email_batching.go",
+        "errors.go",
+        "notification_email.go",
+        "service.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/email",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/users",
+        "//server/channels/store",
+        "//server/channels/utils",
+        "//server/platform/shared/mail",
+        "//server/platform/shared/templates",
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_microcosm_cc_bluemonday//:bluemonday",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_throttled_throttled_v2//:throttled",
+        "@com_github_throttled_throttled_v2//store/memstore",
+    ],
+)
+
+go_test(
+    name = "email_test",
+    srcs = [
+        "email_batching_test.go",
+        "email_test.go",
+        "helper_test.go",
+        "main_test.go",
+        "notification_email_test.go",
+    ],
+    embed = [":email"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/app/users",
+        "//server/channels/store",
+        "//server/channels/store/storetest/mocks",
+        "//server/channels/testlib",
+        "//server/config",
+        "//server/platform/shared/mail",
+        "//server/platform/shared/templates",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

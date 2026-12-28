@@ -1,0 +1,34 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "import_process",
+    srcs = ["worker.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/import_process",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/imports",
+        "//server/channels/jobs",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/shared/configservice",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "import_process_test",
+    srcs = ["worker_test.go"],
+    embed = [":import_process"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store/storetest",
+        "//server/channels/utils/testutils",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

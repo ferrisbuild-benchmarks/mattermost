@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "interface_generator_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/interface_generator",
+    visibility = ["//visibility:private"],
+    deps = [
+        "@com_github_pkg_errors//:errors",
+        "@org_golang_x_tools//imports",
+    ],
+)
+
+go_binary(
+    name = "interface_generator",
+    embed = [":interface_generator_lib"],
+    visibility = ["//visibility:public"],
+)

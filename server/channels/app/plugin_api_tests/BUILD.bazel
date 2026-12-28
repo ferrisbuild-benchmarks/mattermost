@@ -1,0 +1,10 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+package(default_visibility = ["//server/channels/app:__subpackages__"])
+
+go_library(
+    name = "plugin_api_tests",
+    srcs = ["basic_config.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests",
+    visibility = ["//visibility:public"],
+)

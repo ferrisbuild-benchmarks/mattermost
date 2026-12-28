@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "fileutils",
+    srcs = ["fileutils.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/utils/fileutils",
+    visibility = ["//visibility:public"],
+    deps = ["//server"],
+)
+
+go_test(
+    name = "fileutils_test",
+    srcs = ["fileutils_test.go"],
+    embed = [":fileutils"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

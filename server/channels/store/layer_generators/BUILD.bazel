@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "layer_generators_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/store/layer_generators",
+    visibility = ["//visibility:private"],
+)
+
+go_binary(
+    name = "layer_generators",
+    embed = [":layer_generators_lib"],
+    visibility = ["//visibility:public"],
+)

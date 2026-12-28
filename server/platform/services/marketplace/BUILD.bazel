@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "marketplace",
+    srcs = ["client.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/marketplace",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/httpservice",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "marketplace_test",
+    srcs = ["client_test.go"],
+    embed = [":marketplace"],
+    deps = ["@com_github_stretchr_testify//assert"],
+)

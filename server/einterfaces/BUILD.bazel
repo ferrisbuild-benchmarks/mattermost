@@ -1,0 +1,37 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "einterfaces",
+    srcs = [
+        "access_control.go",
+        "account_migration.go",
+        "autotranslation.go",
+        "cloud.go",
+        "cluster.go",
+        "compliance.go",
+        "data_retention.go",
+        "intune.go",
+        "ip_filtering.go",
+        "ldap.go",
+        "license.go",
+        "message_export.go",
+        "metrics.go",
+        "notification.go",
+        "oauthproviders.go",
+        "outgoing_oauth_connection.go",
+        "pap.go",
+        "pdp.go",
+        "push_proxy.go",
+        "saml.go",
+        "saml_diagnostic.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/einterfaces",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/einterfaces/jobs",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_mattermost_gosaml2//:gosaml2",
+    ],
+)

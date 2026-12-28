@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mocks",
+    srcs = ["ServiceInterface.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/email/mocks",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/email",
+        "//server/channels/store",
+        "//server/platform/shared/templates",
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//mock",
+    ],
+)

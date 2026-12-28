@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "oembed",
+    srcs = [
+        "endpoint.go",
+        "oembed.go",
+        "providers_gen.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/oembed",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "oembed_test",
+    srcs = ["endpoint_test.go"],
+    embed = [":oembed"],
+    deps = ["@com_github_stretchr_testify//assert"],
+)

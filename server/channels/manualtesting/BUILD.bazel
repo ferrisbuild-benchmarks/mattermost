@@ -1,0 +1,20 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "manualtesting",
+    srcs = [
+        "manual_testing.go",
+        "test_autolink.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/manualtesting",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app",
+        "//server/channels/app/slashcommands",
+        "//server/channels/store",
+        "//server/channels/utils",
+        "//server/channels/web",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)

@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "resend_invitation_email",
+    srcs = ["worker.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/resend_invitation_email",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/configservice",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "resend_invitation_email_test",
+    srcs = ["worker_test.go"],
+    embed = [":resend_invitation_email"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//require",
+    ],
+)

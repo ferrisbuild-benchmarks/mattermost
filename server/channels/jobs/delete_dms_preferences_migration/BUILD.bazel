@@ -1,0 +1,25 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "delete_dms_preferences_migration",
+    srcs = ["delete_dms_preferences_migration.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/delete_dms_preferences_migration",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/public/model",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "delete_dms_preferences_migration_test",
+    srcs = ["delete_dms_preferences_migration_test.go"],
+    embed = [":delete_dms_preferences_migration"],
+    deps = [
+        "//server/channels/store/storetest",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

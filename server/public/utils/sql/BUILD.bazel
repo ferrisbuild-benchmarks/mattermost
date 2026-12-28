@@ -1,0 +1,26 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "sql",
+    srcs = ["sql_utils.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/utils/sql",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "sql_test",
+    srcs = ["sql_utils_test.go"],
+    embed = [":sql"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_lib_pq//:pq",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

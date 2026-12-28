@@ -1,0 +1,43 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "shared",
+    srcs = [
+        "export_data.go",
+        "shared.go",
+        "store.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/enterprise/message_export/shared",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/platform/shared/filestore",
+        "//server/platform/shared/templates",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_test(
+    name = "shared_test",
+    srcs = [
+        "export_data_test.go",
+        "main_test.go",
+        "shared_test.go",
+    ],
+    data = ["//server:i18n_files"],
+    embed = [":shared"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/api4",
+        "//server/channels/jobs",
+        "//server/channels/store/storetest",
+        "//server/channels/testlib",
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

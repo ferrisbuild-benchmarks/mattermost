@@ -1,0 +1,46 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "metrics",
+    srcs = [
+        "dynamic.go",
+        "histogram.go",
+        "metrics.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/enterprise/metrics",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/platform",
+        "//server/einterfaces",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_prometheus_client_golang//prometheus/collectors",
+        "@com_github_prometheus_client_golang//prometheus/promhttp",
+    ],
+)
+
+go_test(
+    name = "metrics_test",
+    srcs = [
+        "histogram_test.go",
+        "main_test.go",
+        "metrics_test.go",
+    ],
+    embed = [":metrics"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/api4",
+        "//server/channels/app",
+        "//server/channels/store/storetest/mocks",
+        "//server/channels/testlib",
+        "//server/platform/services/searchengine/mocks",
+        "//server/public/model",
+        "//server/public/plugin/plugintest/mock",
+        "//server/public/shared/mlog",
+        "@com_github_prometheus_client_golang//prometheus",
+        "@com_github_prometheus_client_model//go",
+        "@com_github_stretchr_testify//require",
+    ],
+)

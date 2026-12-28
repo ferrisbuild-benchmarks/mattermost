@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mobile_session_metadata",
+    srcs = [
+        "scheduler.go",
+        "worker.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/mobile_session_metadata",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/einterfaces",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)

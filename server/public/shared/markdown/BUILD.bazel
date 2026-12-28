@@ -1,0 +1,48 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "markdown",
+    srcs = [
+        "autolink.go",
+        "block_quote.go",
+        "blocks.go",
+        "document.go",
+        "emoji.go",
+        "fenced_code.go",
+        "html.go",
+        "html_entities.go",
+        "indented_code.go",
+        "inlines.go",
+        "inspect.go",
+        "lines.go",
+        "links.go",
+        "list.go",
+        "markdown.go",
+        "paragraph.go",
+        "reference_definition.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/markdown",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "markdown_test",
+    srcs = [
+        "autolink_test.go",
+        "block_quote_test.go",
+        "blocks_test.go",
+        "commonmark_test.go",
+        "emoji_test.go",
+        "inspect_test.go",
+        "lines_test.go",
+        "links_test.go",
+        "list_test.go",
+        "markdown_test.go",
+        "text_range_test.go",
+    ],
+    embed = [":markdown"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

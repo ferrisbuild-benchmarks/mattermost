@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "manual_test_http_upgrade_websocket_plugin_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests/manual.test_http_upgrade_websocket_plugin",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/public/model",
+        "//server/public/plugin",
+        "@com_github_gorilla_websocket//:websocket",
+    ],
+)
+
+go_binary(
+    name = "manual.test_http_upgrade_websocket_plugin",
+    embed = [":manual_test_http_upgrade_websocket_plugin_lib"],
+    visibility = ["//visibility:public"],
+)

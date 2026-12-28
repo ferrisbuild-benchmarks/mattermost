@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "s3_path_migration",
+    srcs = ["s3_path_migration.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/jobs/s3_path_migration",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/jobs",
+        "//server/channels/store",
+        "//server/platform/shared/filestore",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)

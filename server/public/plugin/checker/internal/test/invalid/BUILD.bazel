@@ -1,0 +1,8 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "invalid",
+    srcs = ["invalid.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/checker/internal/test/invalid",
+    visibility = ["//server/public/plugin/checker:__subpackages__"],
+)

@@ -1,0 +1,35 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "httpservice",
+    srcs = [
+        "client.go",
+        "httpservice.go",
+        "transport.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/httpservice",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/plugin",
+        "@org_golang_x_net//http/httpproxy",
+    ],
+)
+
+go_test(
+    name = "httpservice_test",
+    srcs = [
+        "client_test.go",
+        "httpservice_test.go",
+    ],
+    embed = [":httpservice"],
+    tags = [
+        "no-remote-exec",
+        "requires-network",
+    ],
+    deps = [
+        "//server/public/model",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

@@ -1,0 +1,18 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "generator_lib",
+    srcs = ["providers_generator.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/oembed/generator",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/channels/app/oembed",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_binary(
+    name = "generator",
+    embed = [":generator_lib"],
+    visibility = ["//visibility:public"],
+)

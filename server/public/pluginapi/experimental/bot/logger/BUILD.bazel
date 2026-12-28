@@ -1,0 +1,14 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "logger",
+    srcs = [
+        "default_logger.go",
+        "logger.go",
+        "nil_logger.go",
+        "test_logger.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/bot/logger",
+    visibility = ["//visibility:public"],
+    deps = ["//server/public/pluginapi/experimental/common"],
+)

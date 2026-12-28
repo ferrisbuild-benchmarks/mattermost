@@ -1,0 +1,35 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "hashers",
+    srcs = [
+        "bcrypt.go",
+        "fips_default.go",
+        "hashers.go",
+        "hashers_dev.go",
+        "pbkdf2.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/password/hashers",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app/password/phcparser",
+        "//server/public/model",
+        "@org_golang_x_crypto//bcrypt",
+    ],
+)
+
+go_test(
+    name = "hashers_test",
+    srcs = [
+        "bcrypt_test.go",
+        "hashers_dev_test.go",
+        "hashers_test.go",
+        "pbkdf2_test.go",
+    ],
+    embed = [":hashers"],
+    deps = [
+        "//server/channels/app/password/phcparser",
+        "//server/public/model",
+        "@com_github_stretchr_testify//require",
+    ],
+)

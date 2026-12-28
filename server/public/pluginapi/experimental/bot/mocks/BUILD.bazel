@@ -1,0 +1,17 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "mocks",
+    srcs = [
+        "mock_bot.go",
+        "mock_logger.go",
+        "mock_poster.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/bot/mocks",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/pluginapi/experimental/bot/logger",
+        "@com_github_golang_mock//gomock",
+    ],
+)

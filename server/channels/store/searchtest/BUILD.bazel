@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "searchtest",
+    srcs = [
+        "channel_layer.go",
+        "cjk_plugins.go",
+        "file_info_layer.go",
+        "helper.go",
+        "post_layer.go",
+        "testlib.go",
+        "user_layer.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/store/searchtest",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/request",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

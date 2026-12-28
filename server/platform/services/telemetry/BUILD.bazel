@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "telemetry",
+    srcs = ["telemetry.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/telemetry",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+    ],
+)
+
+go_test(
+    name = "telemetry_test",
+    srcs = ["telemetry_test.go"],
+    embed = [":telemetry"],
+    deps = [
+        "//server/channels/store/storetest/mocks",
+        "//server/platform/services/telemetry/mocks",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//mock",
+        "@com_github_stretchr_testify//require",
+    ],
+)

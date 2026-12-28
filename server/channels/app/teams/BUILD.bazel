@@ -1,0 +1,39 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "teams",
+    srcs = [
+        "errors.go",
+        "service.go",
+        "teams.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/teams",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/request",
+    ],
+)
+
+go_test(
+    name = "teams_test",
+    srcs = [
+        "helper_test.go",
+        "main_test.go",
+        "teams_test.go",
+    ],
+    embed = [":teams"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/store",
+        "//server/channels/testlib",
+        "//server/config",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//require",
+    ],
+)

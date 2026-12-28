@@ -1,0 +1,58 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "users",
+    srcs = [
+        "bot_default_image.go",
+        "constants.go",
+        "errors.go",
+        "password.go",
+        "profile_picture.go",
+        "service.go",
+        "users.go",
+        "utils.go",
+    ],
+    embedsrcs = ["bot_default_icon.png"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/users",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/store",
+        "//server/channels/utils/fileutils",
+        "//server/einterfaces",
+        "//server/platform/shared/filestore",
+        "//server/platform/shared/mfa",
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_golang_freetype//:freetype",
+        "@com_github_golang_freetype//truetype",
+        "@com_github_pkg_errors//:errors",
+        "@org_golang_x_image//font",
+        "@org_golang_x_image//math/fixed",
+    ],
+)
+
+go_test(
+    name = "users_test",
+    srcs = [
+        "helper_test.go",
+        "main_test.go",
+        "password_test.go",
+        "profile_picture_test.go",
+        "service_test.go",
+        "users_test.go",
+    ],
+    embed = [":users"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/store",
+        "//server/channels/testlib",
+        "//server/config",
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

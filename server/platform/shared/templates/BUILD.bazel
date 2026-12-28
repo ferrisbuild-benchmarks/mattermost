@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "templates",
+    srcs = ["templates.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/shared/templates",
+    visibility = ["//visibility:public"],
+    deps = ["//server/channels/utils/fileutils"],
+)
+
+go_test(
+    name = "templates_test",
+    srcs = ["templates_test.go"],
+    embed = [":templates"],
+    deps = [
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

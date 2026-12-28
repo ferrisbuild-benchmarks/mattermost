@@ -1,0 +1,44 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "docextractor",
+    srcs = [
+        "archive.go",
+        "combine.go",
+        "concurrency.go",
+        "docextractor.go",
+        "documents.go",
+        "interface.go",
+        "mmpreview.go",
+        "pdf.go",
+        "plain.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/platform/services/docextractor",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/utils",
+        "//server/public/shared/mlog",
+        "@com_github_mattermost_pdf//:pdf",
+        "@com_github_mholt_archives//:archives",
+        "@com_github_pkg_errors//:errors",
+        "@com_sajari_code_docconv_v2//:docconv",
+    ],
+)
+
+go_test(
+    name = "docextractor_test",
+    srcs = [
+        "archive_test.go",
+        "docextractor_test.go",
+        "pdf_test.go",
+        "plain_test.go",
+    ],
+    embed = [":docextractor"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/utils/testutils",
+        "//server/public/shared/mlog",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)

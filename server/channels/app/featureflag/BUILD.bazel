@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "featureflag",
+    srcs = [
+        "feature_flags_sync.go",
+        "split_logger.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/featureflag",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/model",
+        "//server/public/shared/mlog",
+        "@com_github_pkg_errors//:errors",
+        "@com_github_splitio_go_client_v6//splitio/client",
+        "@com_github_splitio_go_client_v6//splitio/conf",
+    ],
+)
+
+go_test(
+    name = "featureflag_test",
+    srcs = ["feature_flags_sync_test.go"],
+    embed = [":featureflag"],
+    deps = [
+        "//server/public/model",
+        "@com_github_stretchr_testify//require",
+    ],
+)

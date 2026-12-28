@@ -1,0 +1,46 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "imaging",
+    srcs = [
+        "decode.go",
+        "encode.go",
+        "orientation.go",
+        "preview.go",
+        "svg.go",
+        "utils.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/imaging",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/utils/imgutils",
+        "@com_github_bep_imagemeta//:imagemeta",
+        "@com_github_boxes_ltd_imaging//:imaging",
+        "@com_github_pkg_errors//:errors",
+        "@org_golang_x_image//bmp",
+        "@org_golang_x_image//tiff",
+        "@org_golang_x_image//webp",
+    ],
+)
+
+go_test(
+    name = "imaging_test",
+    srcs = [
+        "decode_bench_test.go",
+        "decode_test.go",
+        "encode_test.go",
+        "orientation_test.go",
+        "preview_bench_test.go",
+        "preview_test.go",
+        "svg_test.go",
+        "utils_bench_test.go",
+        "utils_test.go",
+    ],
+    embed = [":imaging"],
+    tags = ["manual"],
+    deps = [
+        "//server/channels/utils/fileutils",
+        "//server/channels/utils/imgutils",
+        "@com_github_stretchr_testify//require",
+    ],
+)

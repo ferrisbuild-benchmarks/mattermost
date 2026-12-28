@@ -1,0 +1,81 @@
+load("@rules_go//go:def.bzl", "go_library")
+load("@rules_pkg//pkg:mappings.bzl", "pkg_attributes", "pkg_files")
+load("@rules_pkg//pkg:tar.bzl", "pkg_tar")
+
+# gazelle:prefix github.com/mattermost/mattermost/server/v8
+
+# gazelle:resolve go github.com/mattermost/mattermost/server/public //server/public
+
+# gazelle:exclude i18n
+# gazelle:exclude templates
+# gazelle:exclude fonts
+# gazelle:exclude build
+# gazelle:exclude scripts
+# gazelle:exclude channels/app/plugin_api_tests
+# gazelle:exclude channels/app/plugin_api_test.go
+
+pkg_files(
+    name = "mattermost_bin",
+    srcs = ["//server/cmd/mattermost"],
+    attributes = pkg_attributes(mode = "0755"),
+    prefix = "bin",
+)
+
+pkg_files(
+    name = "i18n",
+    srcs = glob(["i18n/**"]),
+    prefix = "i18n",
+    strip_prefix = "i18n",
+)
+
+filegroup(
+    name = "i18n_files",
+    srcs = glob(["i18n/**"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "templates_files",
+    srcs = glob(["templates/**"]),
+    visibility = ["//visibility:public"],
+)
+
+filegroup(
+    name = "fonts_files",
+    srcs = glob(["fonts/**"]),
+    visibility = ["//visibility:public"],
+)
+
+pkg_files(
+    name = "templates",
+    srcs = glob(["templates/**"]),
+    prefix = "templates",
+    strip_prefix = "templates",
+)
+
+pkg_files(
+    name = "fonts",
+    srcs = glob(["fonts/**"]),
+    prefix = "fonts",
+    strip_prefix = "fonts",
+)
+
+pkg_tar(
+    name = "mattermost_tar",
+    srcs = [
+        ":fonts",
+        ":i18n",
+        ":mattermost_bin",
+        ":templates",
+    ],
+    extension = "tar.gz",
+    package_dir = "mattermost",
+    visibility = ["//visibility:public"],
+)
+
+go_library(
+    name = "server",
+    srcs = ["path.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8",
+    visibility = ["//visibility:public"],
+)

@@ -1,0 +1,27 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "poster",
+    srcs = [
+        "default_poster.go",
+        "import.go",
+        "poster.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/pluginapi/experimental/bot/poster",
+    visibility = ["//visibility:public"],
+    deps = ["//server/public/model"],
+)
+
+go_test(
+    name = "poster_test",
+    srcs = ["default_poster_test.go"],
+    embed = [":poster"],
+    deps = [
+        "//server/public/model",
+        "//server/public/plugin/plugintest",
+        "//server/public/pluginapi",
+        "//server/public/pluginapi/experimental/bot/poster/mock_import",
+        "@com_github_golang_mock//gomock",
+        "@com_github_stretchr_testify//assert",
+    ],
+)

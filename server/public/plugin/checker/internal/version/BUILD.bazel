@@ -1,0 +1,21 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "version",
+    srcs = [
+        "comments.go",
+        "version.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/checker/internal/version",
+    visibility = ["//server/public/plugin/checker:__subpackages__"],
+)
+
+go_test(
+    name = "version_test",
+    srcs = [
+        "comments_test.go",
+        "version_test.go",
+    ],
+    embed = [":version"],
+    deps = ["@com_github_stretchr_testify//assert"],
+)

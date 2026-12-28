@@ -1,0 +1,22 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "wsapi",
+    srcs = [
+        "api.go",
+        "status.go",
+        "system.go",
+        "user.go",
+        "websocket_handler.go",
+    ],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/wsapi",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/channels/app",
+        "//server/channels/app/platform",
+        "//server/public/model",
+        "//server/public/shared/i18n",
+        "//server/public/shared/mlog",
+        "//server/public/shared/request",
+    ],
+)

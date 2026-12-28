@@ -1,0 +1,8 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "missing",
+    srcs = ["missing.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/plugin/checker/internal/test/missing",
+    visibility = ["//server/public/plugin/checker:__subpackages__"],
+)

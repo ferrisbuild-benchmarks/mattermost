@@ -1,0 +1,19 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "test_call_log_api_plugin_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/mattermost/mattermost/server/v8/channels/app/plugin_api_tests/test_call_log_api_plugin",
+    visibility = ["//visibility:private"],
+    deps = [
+        "//server/public/model",
+        "//server/public/plugin",
+        "@com_github_pkg_errors//:errors",
+    ],
+)
+
+go_binary(
+    name = "test_call_log_api_plugin",
+    embed = [":test_call_log_api_plugin_lib"],
+    visibility = ["//visibility:public"],
+)

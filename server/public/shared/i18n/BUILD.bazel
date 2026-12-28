@@ -1,0 +1,28 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "i18n",
+    srcs = ["i18n.go"],
+    importpath = "github.com/mattermost/mattermost/server/public/shared/i18n",
+    visibility = ["//visibility:public"],
+    deps = [
+        "//server/public/shared/mlog",
+        "@com_github_mattermost_go_i18n//i18n",
+        "@com_github_mattermost_go_i18n//i18n/bundle",
+    ],
+)
+
+go_test(
+    name = "i18n_test",
+    srcs = ["i18n_test.go"],
+    embed = [":i18n"],
+    tags = ["manual"],
+    deps = [
+        "//server/public/utils",
+        "@com_github_mattermost_go_i18n//i18n/bundle",
+        "@com_github_mattermost_go_i18n//i18n/language",
+        "@com_github_mattermost_go_i18n//i18n/translation",
+        "@com_github_stretchr_testify//assert",
+        "@com_github_stretchr_testify//require",
+    ],
+)
