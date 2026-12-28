@@ -46,7 +46,6 @@ go_test(
         "util_test.go",
     ],
     embed = [":sharedchannel"],
-    tags = ["manual"],
     deps = [
         "//server/channels/store",
         "//server/channels/store/storetest/mocks",

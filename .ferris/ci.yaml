@@ -7,3 +7,10 @@ jobs:
     steps:
       - name: Build
         run: bazel build --lockfile_mode=error -- //server/cmd/mattermost //server/cmd/mmctl
+
+  server-test:
+    name: server test
+    timeout_secs: 3600
+    steps:
+      - name: Test
+        run: bazel test --lockfile_mode=error -- //server/...

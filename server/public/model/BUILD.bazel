@@ -353,7 +353,6 @@ go_test(
     ],
     data = glob(["testdata/**"]),
     embed = [":model"],
-    tags = ["manual"],
     deps = [
         "//server/public/shared/mlog",
         "//server/public/shared/timezones",
