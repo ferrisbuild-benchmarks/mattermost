@@ -1,0 +1,143 @@
+name: Actions Baseline (Bazel Scope)
+
+on:
+  push:
+    branches:
+      - actions-baseline-*
+
+permissions:
+  contents: read
+
+jobs:
+  server-build:
+    name: server build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        with:
+          go-version-file: server/.go-version
+          cache: false
+
+      - name: Build server binaries
+        working-directory: server
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go work init . ./public
+          mkdir -p bin
+          go build -trimpath -o bin/ ./cmd/mattermost ./cmd/mmctl
+          ls -lh bin/mattermost bin/mmctl
+
+  server-test:
+    name: server test
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Go
+        uses: actions/setup-go@4b73464bb391d4059bd26b0524d20df3927bd417 # v6.3.0
+        with:
+          go-version-file: server/.go-version
+          cache: false
+
+      - name: Test server module (35 packages)
+        working-directory: server
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go work init . ./public
+          go test -count=1 \
+            ./channels/app/featureflag \
+            ./channels/app/oauthproviders/gitlab \
+            ./channels/app/oembed \
+            ./channels/app/password/hashers \
+            ./channels/app/password/phcparser \
+            ./channels/audit \
+            ./channels/jobs/cleanup_expired_access_tokens \
+            ./channels/jobs/delete_dms_preferences_migration \
+            ./channels/jobs/delete_empty_drafts_migration \
+            ./channels/jobs/delete_orphan_drafts_migration \
+            ./channels/jobs/export_process \
+            ./channels/jobs/export_users_to_csv \
+            ./channels/jobs/extract_content \
+            ./channels/jobs/import_process \
+            ./channels/jobs/recap \
+            ./channels/jobs/resend_invitation_email \
+            ./channels/jobs/scheduled_recap \
+            ./channels/store \
+            ./channels/store/retrylayer \
+            ./channels/store/storetest \
+            ./channels/utils/fileutils \
+            ./cmd/mmctl/commands \
+            ./cmd/mmctl/printer \
+            ./cmd/mmctl/printer/human \
+            ./enterprise/elasticsearch/common \
+            ./platform/services/awsmeter \
+            ./platform/services/cache \
+            ./platform/services/imageproxy \
+            ./platform/services/marketplace \
+            ./platform/services/remotecluster \
+            ./platform/services/searchengine \
+            ./platform/services/sharedchannel \
+            ./platform/services/telemetry \
+            ./platform/shared/mfa \
+            ./platform/shared/templates
+
+      - name: Test public module (14 packages)
+        working-directory: server/public
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go test -count=1 \
+            ./model \
+            ./plugin/checker/internal/version \
+            ./plugin/plugintest \
+            ./pluginapi/cluster \
+            ./pluginapi/experimental/bot/poster \
+            ./pluginapi/i18n \
+            ./shared/httpservice \
+            ./shared/markdown \
+            ./shared/mlog \
+            ./shared/request \
+            ./shared/timezones \
+            ./utils \
+            ./utils/sql \
+            ./utils/timeutils
+
+  webapp-build:
+    name: webapp build
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@6044e13b5dc448c55e2357c09f80417699197238 # v6.2.0
+        with:
+          node-version-file: .nvmrc
+
+      - name: Install dependencies
+        working-directory: webapp
+        env:
+          CPPFLAGS: -DPNG_ARM_NEON_OPT=0
+        run: npm ci --include=dev
+
+      - name: Build webapp/channels
+        working-directory: webapp
+        run: |
+          npm run build
+          du -sh channels/dist
