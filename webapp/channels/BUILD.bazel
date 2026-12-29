@@ -1,0 +1,52 @@
+load("@bazel_lib//lib:copy_to_directory.bzl", "copy_to_directory")
+load("@npm//:defs.bzl", "npm_link_all_packages")
+load("@rules_vite//:defs.bzl", "vite_build")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files([
+    "package.json",
+    "tsconfig.json",
+])
+
+npm_link_all_packages(name = "node_modules")
+
+CHANNELS_SRCS = glob(
+    [
+        "src/**/*",
+        "babel.config.js",
+    ],
+    exclude = [
+        "src/**/*.test.*",
+        "src/**/*.spec.*",
+        "**/__snapshots__/**",
+    ],
+)
+
+vite_build(
+    name = "dist",
+    srcs = CHANNELS_SRCS + [
+        "package.json",
+        "root.html",
+        "tsconfig.json",
+        "//webapp:node_modules",
+        "//webapp/platform/client:src_files",
+        "//webapp/platform/client:tsconfig.json",
+        "//webapp/platform/components:src_files",
+        "//webapp/platform/components:tsconfig.json",
+        "//webapp/platform/shared:src_files",
+        "//webapp/platform/types:src_files",
+        "//webapp/platform/types:tsconfig.json",
+    ],
+    config = "vite.config.ts",
+    env = {"NODE_OPTIONS": "--max-old-space-size=6144"},
+    node_modules = ":node_modules",
+    out_dir = "dist",
+)
+
+copy_to_directory(
+    name = "client",
+    srcs = [":dist"],
+    out = "client",
+    root_paths = ["webapp/channels/dist/dist"],
+)

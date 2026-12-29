@@ -1,0 +1,8 @@
+webapp/node_modules
+webapp/channels/node_modules
+webapp/platform/client/node_modules
+webapp/platform/components/node_modules
+webapp/platform/eslint-plugin/node_modules
+webapp/platform/mattermost-redux/node_modules
+webapp/platform/shared/node_modules
+webapp/platform/types/node_modules

@@ -14,3 +14,10 @@ jobs:
     steps:
       - name: Test
         run: bazel test --lockfile_mode=error -- //server/...
+
+  webapp-build:
+    name: webapp build
+    timeout_secs: 3600
+    steps:
+      - name: Build
+        run: bazel build --lockfile_mode=error -- //webapp/channels:dist

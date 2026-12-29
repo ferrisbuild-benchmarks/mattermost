@@ -1,0 +1,37 @@
+packages:
+  - '.'
+  - 'channels'
+  - 'platform/*'
+
+onlyBuiltDependencies: []
+
+overrides:
+  "@deanwhillier/jest-matchmedia-mock>jest": "30.1.3"
+  "@giphy/react-components>styled-components": "5.3.7"
+  "@types/redux-mock-store>redux": "5.0.1"
+  "braces": "3.0.3"
+  "cheerio": "1.0.0-rc.12"
+  "@testing-library/dom>dom-accessibility-api": "0.6.3"
+  "@testing-library/jest-dom>dom-accessibility-api": "0.6.3"
+  "@types/estree": "0.0.51"
+  "asn1.js": "5.4.1"
+  "react-is": "19.2.8"
+  "redux-persist>redux": "5.0.1"
+  "ajv@>=7.0.0-alpha.0 <8.18.0": "8.20.0"
+  "bn.js@>=5.0.0 <5.2.3": "5.2.3"
+  "bn.js@<4.12.3": "4.12.3"
+  "brace-expansion@<1.1.13": "1.1.14"
+  "brace-expansion@>=2.0.0 <2.0.3": "2.1.0"
+  "fast-xml-parser@>=4.0.0-beta.0 <4.5.4": "4.5.5"
+  "flatted": "3.4.2"
+  "follow-redirects": "1.16.0"
+  "immutable": "4.3.8"
+  "js-yaml": "4.1.1"
+  "node-forge": "1.4.0"
+  "path-to-regexp@<0.1.13": "0.1.13"
+  "picomatch@<2.3.2": "2.3.2"
+  "picomatch@>=4.0.0 <4.0.4": "4.0.4"
+  "postcss": "8.5.13"
+  "rollup@<2.80.0": "2.80.0"
+  "yaml@<1.10.3": "1.10.3"
+  "yaml@>=2.0.0 <2.8.3": "2.8.4"
